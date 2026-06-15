@@ -56,6 +56,15 @@ class Library {
     private ArrayList<Book> books = new ArrayList<>();
 
     public void addBook(Book book) {
+
+        // Check for duplicate Book ID
+        for (Book b : books) {
+            if (b.getBookId() == book.getBookId()) {
+                System.out.println("Book ID already exists! Please enter a unique ID.");
+                return;
+            }
+        }
+
         books.add(book);
         System.out.println("Book added successfully.");
     }
